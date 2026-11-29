@@ -344,8 +344,9 @@ body.lite .confetti,body.lite .fl{display:none!important}
 <script>
 {
 /* ================= version + what's new (edit these when you update) ================= */
-const APP_VERSION='4.17';
+const APP_VERSION='4.18';
 const WHATS_NEW=[
+  {v:'4.18',items:[['🔒','Parent corner and Add player now ask a grown-up question first']]},
   {v:'4.17',items:[['🦆','Science Lab no longer shows the answer picture above the question']]},
   {v:'4.16',items:[['🔬','Science Lab: pictures on every answer, and answers read out loud'],['🎵','Rhyme Time: pictures on every word']]},
   {v:'4.15',items:[['👪','Simpler Parent corner']]},
@@ -1207,7 +1208,7 @@ function acFrame(p,id,inner,active){tm('build');const a=ACAD[id];setTheme(id);tm
   $('#acback').onclick=renderHome;
   document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{const k=b.dataset.nav;
     if(k==='home')renderAcademy(p.id);else if(k==='missions')renderSubject(p.id,'all');else if(k==='progress')renderProgress(p.id);
-    else if(k==='collection')renderCollection(p.id);else if(k==='rewards')renderRewards(p.id);else renderParents();});
+    else if(k==='collection')renderCollection(p.id);else if(k==='rewards')renderRewards(p.id);else parentGate(renderParents);});
   loadArt();tm('art');void document.body.offsetHeight;tm('layout');}
 function renderAcademy(pid){const p=getPlayer(pid);if(!p)return renderHome();const id=p.theme,a=ACAD[id];
   view='menu';viewPlayer=pid;cur=null;setTheme(id);if(S.settings.lastTheme!==id){S.settings.lastTheme=id;saveSettings();}
@@ -1299,7 +1300,7 @@ function renderHome(){
     <div class="foot">${readToggle()}<button class="pill" id="parents">👪 Parent corner</button>${syncPill()}<span class="pill" style="opacity:.6">v${APP_VERSION}${document.body.classList.contains('lite')?' · lite':''}</span></div>`;
   const ub=$('#upd');if(ub)ub.onclick=()=>applyUpdate(updateReady);
   document.querySelectorAll('.kid[data-id]').forEach(b=>b.onclick=()=>{const p=getPlayer(b.dataset.id);if(!p){showErr(new Error('player not found'),'tap');return;}TM.length=0;tm('tap');viewPlayer=p.id;try{toast('Opening '+p.name+'…');}catch(e){}try{speak('Let’s race! Pick a game!');}catch(e){}tm('speak');try{renderMenu(p.id);}catch(e){showErr(e,'menu');}tm('show');if(/debug=1/.test(location.search))showTimes();});
-  $('#addp').onclick=()=>playerModal();$('#parents').onclick=renderParents;bindToggle();
+  $('#addp').onclick=()=>parentGate(playerModal);$('#parents').onclick=()=>parentGate(renderParents);bindToggle();
 }
 function playerModal(){
   let age=6,av=pick(AVATARS.slice(0,8)),rc='blue';
@@ -1583,6 +1584,22 @@ function renderRewards(pid){
 }
 
 /* ================= parent corner ================= */
+/* grown-ups only: a times question written in words, so young kids can't get past it */
+let gateOK=0;
+function parentGate(next){if(Date.now()-gateOK<5*60e3)return next();
+  const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen'];
+  const a=6+Math.floor(Math.random()*10),b=3+Math.floor(Math.random()*7);
+  const bg=document.createElement('div');bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="pgt"><h2 id="pgt" style="margin:0 0 6px">🔒 Grown-ups only</h2>
+    <div class="tip" style="margin-bottom:10px">To continue, type the answer:</div>
+    <div style="font-size:22px;font-weight:700;margin-bottom:12px">What is ${W[a]} times ${W[b]}?</div>
+    <input id="pgi" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Answer" style="width:100%;font:inherit;font-size:22px;padding:12px;border-radius:14px;border:3px solid #E5DFF7;min-height:48px">
+    <div class="tip" id="pgm" style="min-height:22px;color:#DC2626"></div>
+    <div class="row"><button class="btn ghost" id="pgc">Cancel</button><button class="btn" id="pgo">Open</button></div></div>`;
+  document.body.appendChild(bg);const i=bg.querySelector('#pgi');setTimeout(()=>i.focus(),50);
+  const go=()=>{if(+i.value.trim()===a*b){gateOK=Date.now();bg.remove();next();}else{bg.querySelector('#pgm').textContent='Not quite. Try again.';i.value='';i.focus();}};
+  bg.querySelector('#pgo').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go();};
+  bg.querySelector('#pgc').onclick=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.remove();};}
 function renderParents(){
   view='parents';cur=null;setTheme(S.settings.lastTheme);
   const blocks=S.players.length?S.players.map(p=>{
