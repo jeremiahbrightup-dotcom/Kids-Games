@@ -92,6 +92,22 @@ h2{font-size:24px;margin:4px 0 12px;font-weight:600}
 .choice svg{width:72px;height:72px}
 .choice.right{background:#DCFCE7;outline:4px solid var(--green);animation:pop .35s}
 .choice.wrong{background:#FEE2E2;opacity:.55;animation:shake .35s}
+.dr{display:flex;flex-direction:column;gap:10px;height:calc(100dvh - 24px);min-height:520px}
+.dr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dr-modes{display:flex;gap:8px}.dr-modes .opt{min-height:48px;font-size:18px}
+.dr-trace{display:flex;align-items:center;justify-content:center;gap:14px;font-size:22px}.dr-trace b{background:#fff;color:#1F2937;padding:6px 16px;border-radius:999px;box-shadow:var(--shadow)}
+.dr-trace[hidden],.dr-stamps[hidden]{display:none}
+.dr-paper{position:relative;flex:1;min-height:240px;background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;touch-action:none}
+.dr-paper canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.dr-tools{background:rgba(255,255,255,.92);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.dr-cols,.dr-row,.dr-stamps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.dc{width:46px;height:46px;border-radius:50%;border:3px solid #E5E7EB;cursor:pointer}.dc.on{outline:4px solid #111827;outline-offset:2px}
+.dsz,.dtl,.dst{width:52px;height:52px;border-radius:14px;border:3px solid #E5DFF7;background:#fff;font-size:24px;display:grid;place-items:center;cursor:pointer}
+.dsz i{display:block;border-radius:50%;background:#111827}
+.dsz.on,.dtl.on,.dst.on{border-color:#7C3AED;background:#F3E8FF}
+.dgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.dgi{display:flex;flex-direction:column;gap:6px}.dgi img{width:100%;border-radius:14px;border:2px solid #E5DFF7;background:#fff}
+.artdone{max-width:min(520px,90%);max-height:42vh;border-radius:18px;border:4px solid #fff;box-shadow:var(--shadow);margin:6px auto;display:block;background:#fff}
 .np{display:flex;flex-direction:column;align-items:center;gap:4px}.np b{font-size:inherit}.npp{font-size:30px;line-height:1.15;letter-spacing:1px;max-width:100%;overflow-wrap:anywhere;text-align:center}.npp.sm{font-size:20px}
 .pw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:24px}.pw .pe{font-size:46px;line-height:1.1}.choice.txt .pw{flex-direction:row;gap:14px;justify-content:center;text-align:start}.choice.txt .pw .pe{font-size:38px}
 .clock{width:190px;height:190px;margin:0 auto;display:block}
@@ -248,10 +264,11 @@ img.art{display:none}img.art.on{display:block;width:100%;height:100%;object-fit:
 .ac-mis em{margin-left:auto;font-style:normal;background:rgba(0,0,0,.45);color:#FDE047;border-radius:999px;padding:2px 10px;font-weight:700;white-space:nowrap}
 .ac-goal-art{height:110px;margin:-4px 0 6px}.ac-goal-t{font-size:16px;margin-bottom:6px}.ac-goal-t b{color:#FDE047;font-size:20px}
 .belts{display:flex;align-items:center;gap:14px;font-size:30px;margin:4px 0 10px}.belts i{width:90px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,.6)}
-.ac-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ac-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .ac-sec{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:12px;border-radius:18px;color:#fff;
   background:linear-gradient(color-mix(in srgb,var(--ac) 55%,#1E293B),#0F172A);border:2px solid color-mix(in srgb,var(--ac) 60%,#fff);box-shadow:0 5px 0 rgba(0,0,0,.35)}
 .ac-sec .ac-ic{grid-row:1/3;width:56px;margin:0}.ac-sec b{font-size:21px;line-height:1.05}.ac-sec small{font-size:13px;color:#CBD5E1}
+.ac-more .ac-sec{grid-template-columns:44px minmax(0,1fr);column-gap:8px;padding:10px}.ac-more .ac-sec .ac-ic{width:44px}.ac-more .ac-sec b{font-size:18px;overflow-wrap:anywhere}.ac-more .ac-sec small{font-size:12px}
 .ac-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(8px,env(safe-area-inset-bottom));width:min(1260px,calc(100% - 16px));z-index:8;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:6px;border-radius:20px;
   background:linear-gradient(rgba(30,41,59,.96),rgba(2,6,23,.96));border:2px solid color-mix(in srgb,var(--ac) 55%,#fff);box-shadow:0 -4px 20px rgba(0,0,0,.4)}
 .ac-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;color:#fff;background:rgba(255,255,255,.06);min-height:56px}
@@ -296,7 +313,7 @@ img.art{display:none}img.art.on{display:block;width:100%;height:100%;object-fit:
   .ac-panels{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-  .ac-subs{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-more{grid-template-columns:1fr}
+  .ac-subs{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-more{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ac-cur span{font-size:13px;padding:4px 8px}.ac-pi b{font-size:18px}.ac-av{width:46px;height:46px}.ac-gear{width:40px;height:40px}
   .ac-nav span{font-size:10px}.ac-nav button svg{width:24px;height:24px}
   .ac-top{flex-wrap:wrap}.ac-cur{order:3;width:100%;justify-content:flex-start}
@@ -350,8 +367,9 @@ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.pre
 
 {
 /* ================= version + what's new (edit these when you update) ================= */
-const APP_VERSION='4.20';
+const APP_VERSION='4.21';
 const WHATS_NEW=[
+  {v:'4.21',items:[['🎨','New game: Drawing Studio! Draw, trace letters and shapes, and use stamps']]},
   {v:'4.20',items:[['🎈','Easy math answers show that many pictures under the number']]},
   {v:'4.19',items:[['🔍','The screen no longer zooms in when tapped or pinched']]},
   {v:'4.18',items:[['🔒','Parent corner and Add player now ask a grown-up question first']]},
@@ -875,8 +893,10 @@ const GAMES=[
   {id:'pattern',name:'What Comes Next?',emoji:'🧩',subject:'Logic',color:'#14B8A6',gen:genPattern},
   {id:'compare',name:'More or Less',emoji:'⚖️',subject:'Math',color:'#22C55E',gen:genCompare},
   {id:'science',name:'Science Lab',emoji:'🔬',subject:'Science',color:'#9333EA',gen:(L)=>genScience(L),fresh:true},
+  {id:'draw',name:'Drawing Studio',emoji:'🎨',subject:'Art',color:'#DB2777',kind:'draw',fresh:true},
 ];
 const LEVEL_NOTES={
+  draw:['Draw and trace','Draw and trace','Draw and trace','Draw and trace','Draw and trace'],
   story:['Short sentences','Longer sentences','Two-sentence stories','Short stories','Fact stories'],
   build:['3-letter words','4-letter words','5-letter words','Spell what you hear','Big words'],
   rhyme:['Picture rhymes','More picture rhymes','Word rhymes','Find the one that doesn’t rhyme','Tricky rhymes'],
@@ -921,7 +941,7 @@ function badgeList(p){
     ['tap10','👂','Good Listener','Tap 10 words to hear them',taps>=10],['tap50','🗣️','Word Hunter','Tap 50 words to hear them',taps>=50],['book10','📚','Bookworm','Finish 10 Read & Tap games',(g('story').rounds||0)>=10],
     ['stk10','📒','Sticker Fan','Collect 10 stickers',stk>=10],['stk30','📗','Sticker Star','Collect 30 stickers',stk>=30],['stkall','🎖️','Sticker Master','Collect every sticker',stk>=STICKERS.length],
     ['pop20','🫧','Bubble Boss','Pop 20 in one Number Pop',(p.bestPop||0)>=20]];
-  GAMES.forEach(x=>{const m=g(x.id).maxLevel||g(x.id).level||1;B.push([x.id+'3',x.emoji,x.name+' Climber','Reach Level 3 in '+x.name,m>=3]);B.push([x.id+'5','🏆',x.name+' Champ','Reach Level 5 in '+x.name,m>=5]);});
+  GAMES.filter(x=>x.kind!=='draw').forEach(x=>{const m=g(x.id).maxLevel||g(x.id).level||1;B.push([x.id+'3',x.emoji,x.name+' Climber','Reach Level 3 in '+x.name,m>=3]);B.push([x.id+'5','🏆',x.name+' Champ','Reach Level 5 in '+x.name,m>=5]);});
   return B.map(([id,emoji,name,how,got])=>({id,emoji,name,how,got}));
 }
 
@@ -1056,6 +1076,7 @@ function logoSVG(id){const [l1,l2,shape]=LOGO[AK(id)],t=ACAD[id],g=uid(),g2=uid(
 
 /* ---------- icons ---------- */
 const ICON={
+art:`<svg viewBox="0 0 100 100"><path d="M50 10C26 10 8 28 8 50s16 40 36 40c8 0 10-6 6-12-4-7 0-14 8-14h12c14 0 22-10 22-22C92 24 72 10 50 10Z" fill="#FDE68A" stroke="#fff" stroke-width="5"/><circle cx="30" cy="40" r="7" fill="#EF4444"/><circle cx="48" cy="28" r="7" fill="#3B82F6"/><circle cx="68" cy="34" r="7" fill="#22C55E"/><circle cx="28" cy="62" r="7" fill="#A855F7"/></svg>`,
 math:`<svg viewBox="0 0 100 100"><g stroke="#fff" stroke-width="12" stroke-linecap="round"><path d="M22 28h24M34 16v24M58 28h24M22 70l20 20M42 70l-20 20M60 80h22"/></g><circle cx="71" cy="70" r="5" fill="#fff"/><circle cx="71" cy="90" r="5" fill="#fff"/></svg>`,
 reading:`<svg viewBox="0 0 100 100"><path d="M50 26 Q30 14 8 18 V80 Q30 76 50 88 Q70 76 92 80 V18 Q70 14 50 26Z" fill="#FEF3C7" stroke="#78350F" stroke-width="5"/><path d="M50 26 V88" stroke="#78350F" stroke-width="4"/><path d="M18 34 Q32 32 42 38 M18 48 Q32 46 42 52 M58 38 Q68 32 82 34 M58 52 Q68 46 82 48" stroke="#A16207" stroke-width="3" fill="none"/></svg>`,
 spelling:`<svg viewBox="0 0 100 100">${[['A',6,40,'#FDE68A',-8],['B',36,22,'#FEF3C7',4],['C',64,42,'#FDE68A',10]].map(([l,x,y,c,r])=>`<g transform="rotate(${r} ${x+15} ${y+15})"><rect x="${x}" y="${y}" width="32" height="32" rx="5" fill="${c}" stroke="#92400E" stroke-width="3"/><text x="${x+16}" y="${y+25}" text-anchor="middle" font-family="Luckiest Guy,Fredoka,sans-serif" font-size="24" fill="#15803D">${l}</text></g>`).join('')}</svg>`,
@@ -1122,7 +1143,8 @@ const SUBJECTS=[
  {id:'reading',name:'Reading',icon:'reading',color:'#DC2626',games:['story','rhyme','letters']},
  {id:'spelling',name:'Spelling',icon:'spelling',color:'#16A34A',games:['build','letters']},
  {id:'science',name:'Science',icon:'science',color:'#9333EA',games:['science']},
- {id:'brain',name:'Brain Games',icon:'brain',color:'#EA580C',games:['memory','pattern','shapes']}];
+ {id:'brain',name:'Brain Games',icon:'brain',color:'#EA580C',games:['memory','pattern','shapes']},
+ {id:'art',name:'Art',icon:'art',color:'#DB2777',games:['draw']}];
 const subjectOf=gid=>(SUBJECTS.find(s=>s.id!=='spelling'&&s.games.includes(gid))||SUBJECTS[4]).id;
 /* register academies as themes */
 AC_IDS.forEach(id=>{const a=ACAD[id];a.id=id;
@@ -1233,12 +1255,13 @@ function renderAcademy(pid){const p=getPlayer(pid);if(!p)return renderHome();con
     <div class="ac-subs">${tiles}</div>
     <div class="ac-panels"><div class="ac-panel"><h3>${a.mission}</h3><ul class="ac-mis">${mis}</ul></div>
      <div class="ac-panel"><h3>${a.goal}</h3>${goalArt}${nxt}</div></div>
-    <div class="ac-more"><button class="ac-sec" data-sub="brain"><span class="ac-ic">${ICON.brain}</span><b>Brain Games</b><small>Memory · Patterns · Shapes</small></button>
+    <div class="ac-more"><button class="ac-sec" data-sub="brain"><span class="ac-ic">${ICON.brain}</span><b>Brain Games</b><small>Memory · Patterns</small></button>
+     <button class="ac-sec" id="acdraw"><span class="ac-ic">${ICON.art}</span><b>Drawing</b><small>Draw · Trace</small></button>
      <button class="ac-sec" id="accol"><span class="ac-ic">${COL_ICON[AK(id)]}</span><b>${a.col}</b><small>${a.items.filter((_,i)=>UNLOCK[i]<=st).length} of 8 unlocked</small></button>
-     <button class="ac-sec" id="acach"><span class="ac-ic">${ICON.trophy}</span><b>Achievements</b><small>${badgeList(p).filter(b=>b.got).length} badges</small></button></div>
+     <button class="ac-sec" id="acach"><span class="ac-ic">${ICON.trophy}</span><b>Badges</b><small>${badgeList(p).filter(b=>b.got).length} badges</small></button></div>
    </div></div>`,'home');
   document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>renderSubject(pid,b.dataset.sub));
-  $('#accol').onclick=()=>renderCollection(pid);$('#acach').onclick=()=>renderRewards(pid);
+  $('#accol').onclick=()=>renderCollection(pid);$('#acach').onclick=()=>renderRewards(pid);$('#acdraw').onclick=()=>startGame(pid,'draw');
   const rp=$('#rcpick');if(rp){rp.onclick=()=>racerModal(pid,()=>renderAcademy(pid));$('#achero').onclick=rp.onclick;}
 }
 function renderSubject(pid,sub){const p=getPlayer(pid);if(!p)return renderHome();const id=p.theme,a=ACAD[id];view='menu';viewPlayer=pid;cur=null;
@@ -1352,6 +1375,7 @@ function startGame(pid,gid){
   setTheme(p.theme);hush();cur={run:++runId,p,g,s,level:s.level,startLevel:s.level,idx:0,stars:0,right:0,answered:0,marks:[],streakR:0,streakW:0,done:false};
   if(g.kind==='memory')return startMemory();
   if(g.kind==='pop')return startPop();
+  if(g.kind==='draw')return startDraw();
   nextQ();
 }
 function quitRound(){hush();try{if(listening&&dict)dict.stop().catch(()=>{});}catch(e){}
@@ -1460,6 +1484,90 @@ function memPairs(L,n){
   else{const all=shuffle([...BUILD[0],...BUILD[1]]).slice(0,n);all.forEach(([w,e],i)=>out.push([{f:w,k:i,say:w,t:1},{f:e,k:i,say:w}]));}
   return shuffle(out.flat());
 }
+/* ================= Drawing Studio ================= */
+const DCOL=['#111827','#EF4444','#F97316','#FACC15','#22C55E','#06B6D4','#3B82F6','#8B5CF6','#EC4899','#8B4513','#FFFFFF','rainbow'];
+const DSTAMP=['⭐','❤️','🚗','🏎️','🌸','🌈','🐶','🐱','🦋','☀️','🌳','🏁'];
+const DTRACE=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(x=>['t',x,'the letter '+x]).concat([...'0123456789'].map(x=>['t',x,'the number '+x]),
+  [['s','circle','a circle'],['s','square','a square'],['s','triangle','a triangle'],['s','star','a star'],['s','heart','a heart'],['e','🚗','a car'],['e','🏠','a house'],['e','🌳','a tree'],['e','🐟','a fish'],['e','☀️','the sun'],['e','🌸','a flower']]);
+const artKey=pid=>'klg-art-'+pid;
+function artList(pid){try{return JSON.parse(localStorage.getItem(artKey(pid))||'[]');}catch(e){return [];}}
+function artSave(pid,list){for(let n=list.length;n>0;n--){try{localStorage.setItem(artKey(pid),JSON.stringify(list.slice(0,n)));return true;}catch(e){}}return false;}
+function startDraw(){
+  cur.d={col:'#EF4444',size:14,tool:'pen',stamp:'⭐',mode:'free',ti:0,undo:[],hue:0,drew:false};
+  view='play';
+  $('#app').innerHTML=`<div class="dr">
+   <div class="dr-top"><button class="btn ghost small" id="quit" aria-label="Stop drawing">✕</button>
+     <div class="dr-modes"><button class="opt on" data-m="free">✏️ Draw</button><button class="opt" data-m="trace">✍️ Trace</button></div>
+     <button class="btn small" id="ddone">✅ Done</button></div>
+   <div class="dr-trace" id="dtrace" hidden><button class="btn ghost small" id="tprev" aria-label="Previous">◀</button><b id="tname"></b><button class="btn ghost small" id="tnext" aria-label="Next">▶</button></div>
+   <div class="dr-paper" id="dpaper"><canvas id="dguide"></canvas><canvas id="dcv"></canvas></div>
+   <div class="dr-tools">
+     <div class="dr-cols">${DCOL.map(c=>`<button class="dc${c==='#EF4444'?' on':''}" data-c="${c}" aria-label="color" style="background:${c==='rainbow'?'conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)':c}"></button>`).join('')}</div>
+     <div class="dr-row">
+       ${[[6,'Thin'],[14,'Medium'],[30,'Thick']].map(([s,l])=>`<button class="dsz${s===14?' on':''}" data-s="${s}" aria-label="${l} brush"><i style="width:${Math.max(8,s*.8)}px;height:${Math.max(8,s*.8)}px"></i></button>`).join('')}
+       <button class="dtl" data-t="eraser" aria-label="Eraser">🧽</button>
+       <button class="dtl" data-t="stamp" aria-label="Stamps">⭐</button>
+       <button class="dtl" id="dundo" aria-label="Undo">↩️</button>
+       <button class="dtl" id="dclear" aria-label="Clear">🗑️</button>
+       <button class="dtl" id="dgal" aria-label="My drawings">🖼️</button>
+     </div>
+     <div class="dr-stamps" id="dstamps" hidden>${DSTAMP.map(s=>`<button class="dst${s==='⭐'?' on':''}" data-st="${s}">${s}</button>`).join('')}</div>
+   </div></div>`;
+  const cv=$('#dcv'),gd=$('#dguide'),paper=$('#dpaper'),ctx=cv.getContext('2d'),D=cur.d;
+  let W=0,H=0,dpr=Math.min(2,window.devicePixelRatio||1);
+  function fit(){const r=paper.getBoundingClientRect();if(!r.width)return;let old=null;if(W){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);}
+    W=r.width;H=r.height;[cv,gd].forEach(c=>{c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);});
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';if(old)ctx.drawImage(old,0,0,old.width,old.height,0,0,W,H);guide();}
+  function guide(){const g=gd.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);if(D.mode!=='trace')return;
+    const [k,v]=DTRACE[D.ti],m=Math.min(W,H)*.78,cx=W/2,cy=H/2;g.save();g.strokeStyle='#9CA3AF';g.lineWidth=Math.max(4,m*.025);g.setLineDash([m*.04,m*.03]);g.lineCap='round';g.lineJoin='round';
+    if(k==='t'){g.font=`700 ${m}px Fredoka, system-ui, sans-serif`;g.textAlign='center';g.textBaseline='middle';g.strokeText(v,cx,cy+m*.04);}
+    else if(k==='e'){g.setLineDash([]);g.globalAlpha=.22;g.font=`${m*.8}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(v,cx,cy);}
+    else{const r=m*.42;g.beginPath();
+      if(v==='circle')g.arc(cx,cy,r,0,7);else if(v==='square')g.rect(cx-r,cy-r,2*r,2*r);
+      else if(v==='triangle'){g.moveTo(cx,cy-r);g.lineTo(cx+r,cy+r*.8);g.lineTo(cx-r,cy+r*.8);g.closePath();}
+      else if(v==='star'){for(let i=0;i<10;i++){const rr=i%2?r*.42:r,a=-Math.PI/2+i*Math.PI/5;g[i?'lineTo':'moveTo'](cx+rr*Math.cos(a),cy+rr*Math.sin(a));}g.closePath();}
+      else{g.moveTo(cx,cy+r*.9);g.bezierCurveTo(cx-r*1.6,cy-r*.1,cx-r*.6,cy-r*1.2,cx,cy-r*.45);g.bezierCurveTo(cx+r*.6,cy-r*1.2,cx+r*1.6,cy-r*.1,cx,cy+r*.9);}
+      g.stroke();}
+    g.restore();$('#tname').textContent=DTRACE[D.ti][2].replace(/^\w/,c=>c.toUpperCase());}
+  const snap=()=>{try{D.undo.push(ctx.getImageData(0,0,cv.width,cv.height));if(D.undo.length>20)D.undo.shift();}catch(e){}};
+  const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+  const colr=()=>{if(D.col!=='rainbow')return D.col;D.hue=(D.hue+4)%360;return `hsl(${D.hue},90%,55%)`;};
+  let down=false,last=null;
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(x){}snap();D.drew=true;const [x,y]=pt(e);
+    if(D.tool==='stamp'){const s=D.size*3.2+20;ctx.save();ctx.globalCompositeOperation='source-over';ctx.font=`${s}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(D.stamp,x,y);ctx.restore();beep(true);return;}
+    down=true;last=[x,y];ctx.globalCompositeOperation=D.tool==='eraser'?'destination-out':'source-over';ctx.fillStyle=ctx.strokeStyle=colr();ctx.lineWidth=D.tool==='eraser'?D.size*2:D.size;
+    ctx.beginPath();ctx.arc(x,y,ctx.lineWidth/2,0,7);ctx.fill();});
+  cv.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    for(const ev of (evs.length?evs:[e])){const [x,y]=pt(ev);ctx.strokeStyle=colr();ctx.beginPath();ctx.moveTo(last[0],last[1]);ctx.lineTo(x,y);ctx.stroke();last=[x,y];}});
+  const up=()=>{down=false;ctx.globalCompositeOperation='source-over';};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('lostpointercapture',up);
+  const sel=(q,b)=>{document.querySelectorAll(q).forEach(x=>x.classList.toggle('on',x===b));};
+  document.querySelectorAll('.dc').forEach(b=>b.onclick=()=>{D.col=b.dataset.c;if(D.tool!=='pen'){D.tool='pen';sel('.dtl[data-t]',null);$('#dstamps').hidden=true;}sel('.dc',b);});
+  document.querySelectorAll('.dsz').forEach(b=>b.onclick=()=>{D.size=+b.dataset.s;sel('.dsz',b);});
+  document.querySelectorAll('.dtl[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;D.tool=D.tool===t?'pen':t;sel('.dtl[data-t]',D.tool===t?b:null);$('#dstamps').hidden=D.tool!=='stamp';});
+  document.querySelectorAll('.dst').forEach(b=>b.onclick=()=>{D.stamp=b.dataset.st;sel('.dst',b);});
+  $('#dundo').onclick=()=>{const im=D.undo.pop();if(im)ctx.putImageData(im,0,0);};
+  $('#dclear').onclick=()=>{const b=$('#dclear');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='❓';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='🗑️';}},2500);speak('Tap again to clear.',true);return;}
+    delete b.dataset.armed;b.textContent='🗑️';snap();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();};
+  document.querySelectorAll('.dr-modes .opt').forEach(b=>b.onclick=()=>{D.mode=b.dataset.m;sel('.dr-modes .opt',b);$('#dtrace').hidden=D.mode!=='trace';guide();if(D.mode==='trace')speak('Trace '+DTRACE[D.ti][2]+'!');});
+  const tgo=d=>{D.ti=(D.ti+d+DTRACE.length)%DTRACE.length;snap();ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();guide();speak('Trace '+DTRACE[D.ti][2]+'!');};
+  $('#tprev').onclick=()=>tgo(-1);$('#tnext').onclick=()=>tgo(1);
+  $('#dgal').onclick=()=>drawGallery(cur.p.id);
+  $('#quit').onclick=()=>{cur.done=true;renderMenu(cur.p.id);};
+  $('#ddone').onclick=()=>{if(!D.drew){speak('Draw something first!',true);return;}
+    const o=document.createElement('canvas'),sc=Math.min(1,700/Math.max(W,H));o.width=Math.round(W*sc);o.height=Math.round(H*sc);const c2=o.getContext('2d');
+    c2.fillStyle='#fff';c2.fillRect(0,0,o.width,o.height);if(D.mode==='trace')c2.drawImage(gd,0,0,o.width,o.height);c2.drawImage(cv,0,0,o.width,o.height);
+    const img=o.toDataURL('image/jpeg',.7),pid=cur.p.id,list=artList(pid);list.unshift({d:img,t:Date.now()});artSave(pid,list.slice(0,12));
+    cur.artImg=img;cur.stars=3;cur.right=0;cur.answered=0;renderResult();speak('Beautiful art!');};
+  window.addEventListener('resize',fit);requestAnimationFrame(fit);
+  speak('Let’s draw! Pick a color.');
+}
+function drawGallery(pid){const list=artList(pid);const bg=document.createElement('div');bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal" style="max-width:720px"><h2 style="margin:0 0 10px">🖼️ My drawings</h2>
+   ${list.length?`<div class="dgal">${list.map((a,i)=>`<div class="dgi"><img src="${a.d}" alt="Drawing ${i+1}"><button class="btn danger small" data-x="${i}">Delete</button></div>`).join('')}</div>`:'<p class="sub">No drawings yet. Tap ✅ Done to save one!</p>'}
+   <div class="row"><button class="btn" id="dgc">Close</button></div></div>`;
+  document.body.appendChild(bg);bg.querySelector('#dgc').onclick=()=>bg.remove();bg.onclick=e=>{if(e.target===bg)bg.remove();};
+  bg.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again';return;}const l=artList(pid);l.splice(+b.dataset.x,1);artSave(pid,l);bg.remove();drawGallery(pid);});}
 function startMemory(){
   const pairs=[3,4,6,8,10][cur.level-1];
   cur.mem={cards:memPairs(cur.level,pairs).map((c,i)=>({...c,i,open:false,done:false})),open:[],pairs,found:0,miss:0,busy:false};
@@ -1550,10 +1658,11 @@ function renderResult(){
   const newB=badgeList(p).filter(b=>b.got&&!hadB.has(b.id)),rk=rankOf(totalStars(p)),rankUp=rk.i>rankB;
   const lv=cur.level>cur.startLevel?`🚀 You moved up to Level ${cur.level}!`:cur.level<cur.startLevel?`Next time we’ll practice at Level ${cur.level}.`:`Level ${cur.level}`;
   const msg=cur.stars>=9?'AMAZING!':cur.stars>=7?'Great job!':cur.stars>=4?'Nice work!':'Good practice!';
+  const isD=g.kind==='draw';
   $('#app').innerHTML=`<div class="result">
-    <div style="font-size:64px">${esc(p.avatar)}</div><h1>${msg}</h1>
-    <div class="bigstars">${coin().repeat(cur.stars)}${'☆'.repeat(Math.max(0,ROUND-cur.stars))}</div>
-    <p class="sub" style="font-size:20px">${cur.extra?cur.extra+'<br>':''}${cur.stars} stars · ${lv}</p>
+    <div style="font-size:64px">${esc(p.avatar)}</div><h1>${isD?'Beautiful art!':msg}</h1>
+    ${isD?`<img class="artdone" src="${cur.artImg}" alt="Your drawing"><div class="bigstars">${coin().repeat(cur.stars)}</div><p class="sub" style="font-size:20px">Saved to your drawings · ${cur.stars} stars</p>`:`<div class="bigstars">${coin().repeat(cur.stars)}${'☆'.repeat(Math.max(0,ROUND-cur.stars))}</div>
+    <p class="sub" style="font-size:20px">${cur.extra?cur.extra+'<br>':''}${cur.stars} stars · ${lv}</p>`}
     ${cur.newStickers.length?`<h2>📒 New sticker${cur.newStickers.length>1?'s':''}!</h2><div class="newb">${cur.newStickers.map(s=>`<div class="stk" style="width:84px;font-size:52px;animation:pop .5s">${s}</div>`).join('')}</div>`:''}
     ${cur.missionsWon&&cur.missionsWon.length?`<h2>✅ Mission complete! +${5*cur.missionsWon.length} ${coin()}</h2><p class="sub">${cur.missionsWon.map(m=>'Finished a '+m+' game today').join(' · ')}</p>`:''}
     ${rankUp?`<div class="rank" style="margin:14px auto;max-width:460px"><div class="rt">${rk.emoji} New rank: ${rk.name}!</div></div>`:''}
