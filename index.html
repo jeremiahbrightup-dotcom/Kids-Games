@@ -344,8 +344,9 @@ body.lite .confetti,body.lite .fl{display:none!important}
 <script>
 {
 /* ================= version + what's new (edit these when you update) ================= */
-const APP_VERSION='4.16';
+const APP_VERSION='4.17';
 const WHATS_NEW=[
+  {v:'4.17',items:[['🦆','Science Lab no longer shows the answer picture above the question']]},
   {v:'4.16',items:[['🔬','Science Lab: pictures on every answer, and answers read out loud'],['🎵','Rhyme Time: pictures on every word']]},
   {v:'4.15',items:[['👪','Simpler Parent corner']]},
   {v:'4.14',items:[['🔢','Fena now says the right numbers and cheers']]},
@@ -1184,11 +1185,13 @@ const SCI=[
   ['Why does the Moon shine at night?','🌕','Sunlight bounces off it',['It is on fire','Lights from Earth']],['Which layer of Earth do we live on?','🌍','The crust',['The core','The mantle']],['What causes the seasons?','🍂','Earth’s tilt as it goes around the Sun',['Earth getting closer to the Sun','The Moon blocking the Sun']]]];
 const SCI_PIC={"1 day": "🌅", "1 week": "📅", "A metal key": "🔑", "A rock": "🪨", "A wooden block": "🪵", "About 1 year": "🎂", "Amphibian": "🐸", "Bird": "🐦", "Butterfly": "🦋", "Carbon dioxide": "💨", "Carnivores": "🥩", "Caterpillar": "🐛", "Chick": "🐥", "Chrysalis": "🫘", "Condensation": "☁️", "Earth": "🌍", "Earth getting closer to the Sun": "🌍☀️", "Earth spins around": "🌍🔄", "Earth’s tilt as it goes around the Sun": "🌍↗️", "Egg": "🥚", "Erosion": "🏜️", "Evaporation": "♨️", "Fins": "🐠", "Fish": "🐟", "Gas": "💨", "Gills": "🐟", "Gravity": "⬇️", "Helium": "🎈", "Herbivores": "🥬", "Inclined plane": "📐", "Iron": "🔩", "It is on fire": "🔥", "Jupiter": "🟠", "Leaves": "🍃", "Lever": "🎚️", "Lights from Earth": "💡", "Liquid": "💧", "Liquid water": "💧", "Lungs": "🫁", "Magnets": "🧲", "Mammal": "🐄", "Mars": "🔴", "Mercury": "⚫", "Omnivores": "🍽️", "Oxygen": "🌬️", "Petals": "🌸", "Plastic": "🥤", "Precipitation": "🌧️", "Pulley": "🏗️", "Rain": "🌧️", "Reptile": "🦎", "Rocks": "🪨", "Roots": "🫚", "Ruler": "📏", "Saturn": "🪐", "Scale": "⚖️", "Snow": "❄️", "Solid": "🧊", "Steam": "♨️", "Sunlight bounces off it": "☀️🌕", "Tadpole": "🐸", "The Moon": "🌙", "The Moon blocking the Sun": "🌑", "The Moon covers the Sun": "🌑", "The North Star": "⭐", "The Sun": "☀️", "The Sun turns off": "🌚", "The core": "🔥", "The crust": "🌍", "The mantle": "🌋", "Their own food": "🍃", "Thermometer": "🌡️", "Venus": "🟡", "Wind": "🌬️", "Wood": "🪵", "Your bones": "🦴", "Your heart": "❤️", "Your lungs": "🫁", "Your muscles": "💪", "Your skeleton": "💀", "Your skin": "✋", "Your stomach": "🍽️"};
 function genScience(L){const q=pick(SCI[L-1]);const [prompt,vis]=q;
-  if(L<=2){const opts=shuffle([q[2],...q[3]]);return {prompt,say:prompt,visual:`<div style="font-size:72px">${vis}</div>`,choices:opts.map(([e,w])=>({html:pw(e,w),value:w})),answer:q[2][1],cols:3};}
+  /* never show a picture above the question that is also one of the answers (it gives the answer away) */
+  const nz=x=>String(x||'').replace(/\uFE0F/g,''),vbox=es=>es.some(e=>e&&(nz(e).includes(nz(vis))||nz(vis).includes(nz(e))))?'':`<div style="font-size:72px">${vis}</div>`;
+  if(L<=2){const opts=shuffle([q[2],...q[3]]);return {prompt,say:prompt,visual:vbox(opts.map(o=>o[0])),choices:opts.map(([e,w])=>({html:pw(e,w),value:w})),answer:q[2][1],cols:3};}
   /* pictures on every answer + read the answers out loud, so kids who can't read yet can still play */
   const opts=shuffle([q[2],...q[3]]),split=x=>{const m=/^(\p{Extended_Pictographic}\uFE0F?)\s+(.+)$/u.exec(x);return m?[m[1],m[2]]:[SCI_PIC[x]||'',x];};
   const parts=opts.map(split),short=parts.every(([,w])=>w.length<=14),list=parts.map(([,w])=>w);
-  return {prompt,say:prompt+' '+list.slice(0,-1).join(', ')+', or '+list[list.length-1]+'?',visual:`<div style="font-size:72px">${vis}</div>`,
+  return {prompt,say:prompt+' '+list.slice(0,-1).join(', ')+', or '+list[list.length-1]+'?',visual:vbox(parts.map(x=>x[0])),
     choices:opts.map((x,i)=>{const [e,w]=parts[i];return {html:e?pw(e,esc(w)):esc(w),value:x};}),answer:q[2],cols:short?3:1,txt:!short};}
 
 /* ---------- academy screens ---------- */
