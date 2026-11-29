@@ -92,6 +92,7 @@ h2{font-size:24px;margin:4px 0 12px;font-weight:600}
 .choice svg{width:72px;height:72px}
 .choice.right{background:#DCFCE7;outline:4px solid var(--green);animation:pop .35s}
 .choice.wrong{background:#FEE2E2;opacity:.55;animation:shake .35s}
+.np{display:flex;flex-direction:column;align-items:center;gap:4px}.np b{font-size:inherit}.npp{font-size:30px;line-height:1.15;letter-spacing:1px;max-width:100%;overflow-wrap:anywhere;text-align:center}.npp.sm{font-size:20px}
 .pw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:24px}.pw .pe{font-size:46px;line-height:1.1}.choice.txt .pw{flex-direction:row;gap:14px;justify-content:center;text-align:start}.choice.txt .pw .pe{font-size:38px}
 .clock{width:190px;height:190px;margin:0 auto;display:block}
 .coins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:560px;margin:0 auto}
@@ -349,8 +350,9 @@ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.pre
 
 {
 /* ================= version + what's new (edit these when you update) ================= */
-const APP_VERSION='4.19';
+const APP_VERSION='4.20';
 const WHATS_NEW=[
+  {v:'4.20',items:[['🎈','Easy math answers show that many pictures under the number']]},
   {v:'4.19',items:[['🔍','The screen no longer zooms in when tapped or pinched']]},
   {v:'4.18',items:[['🔒','Parent corner and Add player now ask a grown-up question first']]},
   {v:'4.17',items:[['🦆','Science Lab no longer shows the answer picture above the question']]},
@@ -734,22 +736,24 @@ function genCount(L){
   const gs=Array.from({length:k},()=>`<div class="group">${e.repeat(g)}</div>`).join('');
   return {prompt:`Count by ${g}s! How many in all?`,say:`Count by ${g}s. How many ${name} in all?`,visual:`<div class="groups">${gs}</div>`,choices:numChoices(g*k,4,g,g),answer:String(g*k)};
 }
+/* show that many pictures under each number answer, for kids still learning what numbers mean */
+function withPics(cs,e){if(!e)return cs;const sm=cs.some(c=>+c.value>5);return cs.map(c=>{const n=+c.value;return {...c,html:`<div class="np"><b>${esc(c.value)}</b><span class="npp${sm?' sm':''}">${n>0?e.repeat(n):'&nbsp;'}</span></div>`};});}
 function genMath(L){
-  let a,b,op,ans,vis='';
-  if(L===1){a=rint(1,3);b=rint(1,5-a);op='+';ans=a+b;const [e]=pick(COUNT_THINGS);vis=`<div class="groups"><div class="group">${e.repeat(a)}</div><div class="eq">+</div><div class="group">${e.repeat(b)}</div></div>`;}
-  else if(L===2){a=rint(1,9);b=rint(1,10-a);op='+';ans=a+b;vis=`<div class="pics small">${'🔵'.repeat(a)}<span style="width:14px"></span>${'🟠'.repeat(b)}</div>`;}
+  let a,b,op,ans,vis='',pe='';
+  if(L===1){a=rint(1,3);b=rint(1,5-a);op='+';ans=a+b;const [e]=pick(COUNT_THINGS);pe=e;vis=`<div class="groups"><div class="group">${e.repeat(a)}</div><div class="eq">+</div><div class="group">${e.repeat(b)}</div></div>`;}
+  else if(L===2){a=rint(1,9);b=rint(1,10-a);op='+';ans=a+b;pe='⭐';vis=`<div class="pics small">${'🔵'.repeat(a)}<span style="width:14px"></span>${'🟠'.repeat(b)}</div>`;}
   else if(L===3){if(Math.random()<.5){a=rint(2,15);b=rint(1,20-a);op='+';ans=a+b;}else{a=rint(5,20);b=rint(1,a);op='−';ans=a-b;}}
   else if(L===4){if(Math.random()<.5){a=rint(10,79);b=rint(5,99-a);op='+';ans=a+b;}else{a=rint(20,99);b=rint(5,a-1);op='−';ans=a-b;}}
   else{if(Math.random()<.6){a=rint(2,10);b=rint(2,10);op='×';ans=a*b;}else{b=rint(2,10);ans=rint(2,10);a=b*ans;op='÷';}}
   const word={'+':'plus','−':'minus','×':'times','÷':'divided by'}[op];
   const eq=op==='÷'?`<div class="eq">${a} ${op} ${b} = ?</div>`:`<div class="vmath"><span></span><span>${a}</span><span class="op">${op}</span><span>${b}</span><span class="ln"></span><span></span><span class="q">?</span></div>`;
-  return {prompt:'',say:`What is ${a} ${word} ${b}?`,visual:`${vis}${eq}`,choices:numChoices(ans,L===1?3:4,L<=2?2:L===3?3:L===4?10:6,0),answer:String(ans)};
+  return {prompt:'',say:`What is ${a} ${word} ${b}?`,visual:`${vis}${eq}`,choices:withPics(numChoices(ans,L===1?3:4,L<=2?2:L===3?3:L===4?10:6,0),pe),answer:String(ans)};
 }
 function genCompare(L){
   if(L===1){const [e,name]=pick(COUNT_THINGS);let a=rint(1,6),b=rint(1,6);while(b===a)b=rint(1,6);
     return {prompt:'Which has MORE?',say:`Which one has more ${name}?`,visual:'',choices:shuffle([a,b]).map(n=>({html:`<div class="pics small">${e.repeat(n)}</div>`,value:String(n),say:`${n} ${name}`})),answer:String(Math.max(a,b)),cols:2};}
   if(L<=3){const max=L===2?10:100;let a=rint(1,max),b=rint(1,max);while(b===a)b=rint(1,max);const big=L===2||Math.random()<.5;
-    return {prompt:`Which number is ${big?'BIGGER':'SMALLER'}?`,say:`Which number is ${big?'bigger':'smaller'}?`,visual:'',choices:shuffle([a,b]).map(n=>({html:String(n),value:String(n)})),answer:String(big?Math.max(a,b):Math.min(a,b)),cols:2};}
+    return {prompt:`Which number is ${big?'BIGGER':'SMALLER'}?`,say:`Which number is ${big?'bigger':'smaller'}?`,visual:'',choices:withPics(shuffle([a,b]).map(n=>({html:String(n),value:String(n)})),L===2?'⭐':''),answer:String(big?Math.max(a,b):Math.min(a,b)),cols:2};}
   if(L===4){const s=new Set();while(s.size<3)s.add(rint(100,999));const arr=[...s];const big=Math.random()<.5;
     return {prompt:`Which is the ${big?'BIGGEST':'SMALLEST'}?`,say:`Which number is the ${big?'biggest':'smallest'}?`,visual:'',choices:shuffle(arr).map(n=>({html:String(n),value:String(n)})),answer:String(big?Math.max(...arr):Math.min(...arr)),cols:3};}
   let a,b,c,d;do{a=rint(2,9);b=rint(2,9);c=rint(2,9);d=rint(2,9);}while(a*b===c*d);
