@@ -101,6 +101,7 @@ h2{font-size:24px;margin:4px 0 12px;font-weight:600}
 .cbp{display:flex;align-items:center;gap:8px;min-height:60px;padding:6px 14px 6px 6px;border-radius:999px;border:3px solid #E5DFF7;background:#fff;font:700 26px Fredoka,system-ui,sans-serif;color:#1F2937;cursor:pointer}
 .cbp i{width:46px;height:46px;border-radius:50%;background:var(--c);border:2px solid rgba(0,0,0,.15)}
 .cbp.on{border-color:#111827;box-shadow:0 0 0 4px var(--c)}
+.cbp.used{opacity:.45;cursor:default;position:relative;background:#E5E7EB;color:#6B7280}.cbp.used i{background:#9CA3AF}.cbp.used::after{content:'✓';position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:24px;color:#fff;text-shadow:0 0 3px #000}
 @keyframes nudge{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}.nudge{animation:nudge .4s}
 .dr{display:flex;flex-direction:column;gap:10px;height:calc(100dvh - 24px);min-height:520px}
 .dr-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -377,8 +378,9 @@ document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.pre
 
 {
 /* ================= version + what's new (edit these when you update) ================= */
-const APP_VERSION='4.23';
+const APP_VERSION='4.24';
 const WHATS_NEW=[
+  {v:'4.24',items:[['✅','Color by Number: finished colors turn grey']]},
   {v:'4.23',items:[['🖍️','Color by Number now fits each age: match numbers or letters for little kids, big math pictures for older kids']]},
   {v:'4.22',items:[['🖍️','New game: Color by Number! (in Art Studio)']]},
   {v:'4.21',items:[['🎨','New game: Drawing Studio! Draw, trace letters and shapes, and use stamps']]},
@@ -1576,6 +1578,9 @@ function startCbn(){
     if(C.sel===r[1]){t.setAttribute('fill',CBC[r[1]]);t.dataset.done='1';const l=svg.querySelector(`[data-l="${i}"]`);if(l)l.remove();
       C.regs.forEach((q,j)=>{if(j!==i&&q[1]===r[1]&&!q[2]){const el=svg.querySelector(`[data-i="${j}"]`);if(el&&!el.dataset.done){el.setAttribute('fill',CBC[q[1]]);el.dataset.done='1';C.left--;}}});
       C.left--;beep(true);$('#cbl').textContent=C.left>0?`🎨 ${C.left} left`:'🎉 Done!';
+      /* that color is all used up: grey out its button */
+      const rest=[...svg.querySelectorAll('.cbr')].some(el=>!el.dataset.done&&C.regs[+el.dataset.i][1]===r[1]);
+      if(!rest){const pb=document.querySelector(`.cbp[data-c="${r[1]}"]`);if(pb){pb.classList.remove('on');pb.classList.add('used');pb.disabled=true;}C.sel=null;}
       if(C.left<=0){cur.locked=true;doneP();}}
     else{C.wrong++;beep(false);t.classList.remove('cbw');void t.getBoundingClientRect();t.classList.add('cbw');
       speak(L===1?`That one is number ${num[r[1]]}.`:L===2?`That one is letter ${num[r[1]]}.`:'Try again! Solve the problem to find the color.');}});
