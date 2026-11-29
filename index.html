@@ -91,7 +91,7 @@ h2{font-size:24px;margin:4px 0 12px;font-weight:600}
 .choice svg{width:72px;height:72px}
 .choice.right{background:#DCFCE7;outline:4px solid var(--green);animation:pop .35s}
 .choice.wrong{background:#FEE2E2;opacity:.55;animation:shake .35s}
-.pw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:24px}.pw .pe{font-size:46px;line-height:1.1}
+.pw{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:24px}.pw .pe{font-size:46px;line-height:1.1}.choice.txt .pw{flex-direction:row;gap:14px;justify-content:center;text-align:start}.choice.txt .pw .pe{font-size:38px}
 .clock{width:190px;height:190px;margin:0 auto;display:block}
 .coins{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:560px;margin:0 auto}
 .coins svg{display:block}
@@ -344,8 +344,9 @@ body.lite .confetti,body.lite .fl{display:none!important}
 <script>
 {
 /* ================= version + what's new (edit these when you update) ================= */
-const APP_VERSION='4.15';
+const APP_VERSION='4.16';
 const WHATS_NEW=[
+  {v:'4.16',items:[['🔬','Science Lab: pictures on every answer, and answers read out loud'],['🎵','Rhyme Time: pictures on every word']]},
   {v:'4.15',items:[['👪','Simpler Parent corner']]},
   {v:'4.14',items:[['🔢','Fena now says the right numbers and cheers']]},
   {v:'4.13',items:[['🎙️','Kid voice now plays from the very first tap']]},
@@ -821,7 +822,7 @@ function genRhyme(L){
   const others=shuffle(RHY.filter(x=>x!==f)).slice(0,n-1).map(x=>pick(x));
   const opts=shuffle([a,...others]);
   return {prompt:`What rhymes with ${t[0]}?`,say:`Which one rhymes with ${t[0]}?`,visual:`<div style="font-size:70px">${t[1]}</div><div class="bigword" style="font-size:40px">${t[0]}</div>`,
-    choices:opts.map(x=>({html:L===3?x[0]:pw(x[1],x[0]),value:x[0]})),answer:a[0],cols:n===3?3:2,txt:L===3};
+    choices:opts.map(x=>({html:pw(x[1],x[0]),value:x[0]})),answer:a[0],cols:n===3?3:2};
 }
 function genBuild(L){
   let w,e,extra;
@@ -1181,9 +1182,14 @@ const SCI=[
   ['A frog is an…','🐸','Amphibian',['Reptile','Mammal']],['A penguin is a…','🐧','Bird',['Mammal','Fish']],['Animals that eat only plants are called…','🌿','Herbivores',['Carnivores','Omnivores']],
   ['Which gas do plants take in from the air to make food?','🌱','Carbon dioxide',['Oxygen','Helium']],['Which gas do we need to breathe in?','🌬️','Oxygen',['Carbon dioxide','Helium']],['A ramp is a simple machine called an…','🛝','Inclined plane',['Pulley','Lever']],
   ['Why does the Moon shine at night?','🌕','Sunlight bounces off it',['It is on fire','Lights from Earth']],['Which layer of Earth do we live on?','🌍','The crust',['The core','The mantle']],['What causes the seasons?','🍂','Earth’s tilt as it goes around the Sun',['Earth getting closer to the Sun','The Moon blocking the Sun']]]];
+const SCI_PIC={"1 day": "🌅", "1 week": "📅", "A metal key": "🔑", "A rock": "🪨", "A wooden block": "🪵", "About 1 year": "🎂", "Amphibian": "🐸", "Bird": "🐦", "Butterfly": "🦋", "Carbon dioxide": "💨", "Carnivores": "🥩", "Caterpillar": "🐛", "Chick": "🐥", "Chrysalis": "🫘", "Condensation": "☁️", "Earth": "🌍", "Earth getting closer to the Sun": "🌍☀️", "Earth spins around": "🌍🔄", "Earth’s tilt as it goes around the Sun": "🌍↗️", "Egg": "🥚", "Erosion": "🏜️", "Evaporation": "♨️", "Fins": "🐠", "Fish": "🐟", "Gas": "💨", "Gills": "🐟", "Gravity": "⬇️", "Helium": "🎈", "Herbivores": "🥬", "Inclined plane": "📐", "Iron": "🔩", "It is on fire": "🔥", "Jupiter": "🟠", "Leaves": "🍃", "Lever": "🎚️", "Lights from Earth": "💡", "Liquid": "💧", "Liquid water": "💧", "Lungs": "🫁", "Magnets": "🧲", "Mammal": "🐄", "Mars": "🔴", "Mercury": "⚫", "Omnivores": "🍽️", "Oxygen": "🌬️", "Petals": "🌸", "Plastic": "🥤", "Precipitation": "🌧️", "Pulley": "🏗️", "Rain": "🌧️", "Reptile": "🦎", "Rocks": "🪨", "Roots": "🫚", "Ruler": "📏", "Saturn": "🪐", "Scale": "⚖️", "Snow": "❄️", "Solid": "🧊", "Steam": "♨️", "Sunlight bounces off it": "☀️🌕", "Tadpole": "🐸", "The Moon": "🌙", "The Moon blocking the Sun": "🌑", "The Moon covers the Sun": "🌑", "The North Star": "⭐", "The Sun": "☀️", "The Sun turns off": "🌚", "The core": "🔥", "The crust": "🌍", "The mantle": "🌋", "Their own food": "🍃", "Thermometer": "🌡️", "Venus": "🟡", "Wind": "🌬️", "Wood": "🪵", "Your bones": "🦴", "Your heart": "❤️", "Your lungs": "🫁", "Your muscles": "💪", "Your skeleton": "💀", "Your skin": "✋", "Your stomach": "🍽️"};
 function genScience(L){const q=pick(SCI[L-1]);const [prompt,vis]=q;
   if(L<=2){const opts=shuffle([q[2],...q[3]]);return {prompt,say:prompt,visual:`<div style="font-size:72px">${vis}</div>`,choices:opts.map(([e,w])=>({html:pw(e,w),value:w})),answer:q[2][1],cols:3};}
-  return {prompt,say:prompt,visual:`<div style="font-size:72px">${vis}</div>`,choices:shuffle([q[2],...q[3]]).map(x=>({html:esc(x),value:x})),answer:q[2],cols:1,txt:true};}
+  /* pictures on every answer + read the answers out loud, so kids who can't read yet can still play */
+  const opts=shuffle([q[2],...q[3]]),split=x=>{const m=/^(\p{Extended_Pictographic}\uFE0F?)\s+(.+)$/u.exec(x);return m?[m[1],m[2]]:[SCI_PIC[x]||'',x];};
+  const parts=opts.map(split),short=parts.every(([,w])=>w.length<=14),list=parts.map(([,w])=>w);
+  return {prompt,say:prompt+' '+list.slice(0,-1).join(', ')+', or '+list[list.length-1]+'?',visual:`<div style="font-size:72px">${vis}</div>`,
+    choices:opts.map((x,i)=>{const [e,w]=parts[i];return {html:e?pw(e,esc(w)):esc(w),value:x};}),answer:q[2],cols:short?3:1,txt:!short};}
 
 /* ---------- academy screens ---------- */
 function acTop(p,id){const a=ACAD[id],st=totalStars(p),L=levelOf(st),rk=rankOf(st);
